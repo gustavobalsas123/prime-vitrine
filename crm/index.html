@@ -102,7 +102,7 @@ function telaLogin(msg){
   $("app").innerHTML='<div class="login"><div class="logo">PRIME <b>CRM</b></div><div class="logos" style="border:0;padding:14px 4px 4px"><img src="logo-prime.jpg" alt="Prime"><img src="logo-noma.jpg" alt="NOMA"></div><div style="color:#6b7385;font-size:13px;margin-top:4px">Funil comercial · NOMA</div>'+
   '<div class="pinw"><input id="pin" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Código de acesso"><div class="pinv" id="pinv"></div></div><button class="btn pri" style="padding:12px;font-weight:700" onclick="entrar()">Entrar</button>'+
   '<div class="err" id="lerr" style="display:'+(msg?"block":"none")+'">'+esc(msg||"")+'</div><div style="color:#6b7385;font-size:12px;margin-top:12px">Digite o seu código de 6 números.</div></div>';
-  var p=$("pin");p.focus();p.addEventListener("keyup",function(e){if(e.key==="Enter")entrar()});function pv(){p.value=p.value.replace(/\D/g,"").slice(0,6);var h="";for(var i=0;i<6;i++)h+=i<p.value.length?'<span class="on"><img src="logo-prime.jpg" alt=""></span>':"<span></span>";$("pinv").innerHTML=h}pv();p.addEventListener("input",function(){pv();if(p.value.length===6)entrar()});
+  var p=$("pin");p.focus();p.addEventListener("keyup",function(e){if(e.key==="Enter")entrar()});function pv(){p.value=p.value.replace(/\D/g,"").slice(0,6);var h="";for(var i=0;i<6;i++)h+=i<p.value.length?'<span class="on"><img src="'+(i%2?"logo-noma.jpg":"logo-prime.jpg")+'" alt=""></span>':"<span></span>";$("pinv").innerHTML=h}pv();p.addEventListener("input",function(){pv();if(p.value.length===6)entrar()});
 }
 function entrar(cod){
   var c=cod||($("pin")&&$("pin").value.trim());if(!c)return;S.codigo=c;load(true);
