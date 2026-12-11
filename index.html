@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prime NOMA — Vitrine de implementos</title>
-<meta name="claude:search" content="Vitrine online de implementos rodoviários da Linha Titanium, com fotos reais, ficha técnica e botão de cotação pelo WhatsApp. O visitante filtra por categoria, abre cada carreta e monta o pedido de cotação com forma de pagamento. Visual escuro industrial, preto e vermelho, como um catálogo de fábrica. Também chamada de catálogo digital, site de produtos ou showroom de carretas.">
+<meta name="claude:search" content="Vitrine online de implementos rodoviários da Linha Titanium, com fotos reais, detalhes e botão de cotação pelo WhatsApp. O visitante filtra por categoria, abre cada carreta e monta o pedido de cotação com forma de pagamento. Visual escuro industrial, preto e vermelho, como um catálogo de fábrica. Também chamada de catálogo digital, site de produtos ou showroom de carretas.">
 <meta name="description" content="Implementos rodoviários NOMA Linha Titanium no Maranhão, Tocantins e Pará. Distribuidor autorizado Prime Patrimônios & Negócios.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prime Patrimônios & Negócios">
 <meta property="og:title" content="Implementos NOMA Linha Titanium | Prime — MA · TO · PA">
-<meta property="og:description" content="Basculantes, graneleiros, tanques, carga especial, contêiner e florestal. Fotos, ficha técnica e cotação pelo WhatsApp.">
+<meta property="og:description" content="Basculantes, graneleiros, tanques, carga especial, contêiner e florestal. Fotos, detalhes e cotação pelo WhatsApp.">
 <meta property="og:image" content="https://primecarretas.com.br/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://primecarretas.com.br/">
@@ -129,7 +129,7 @@ header nav a{text-decoration:none;opacity:.85}header nav a:hover{opacity:1;color
 .nofoto small{position:absolute;bottom:10px;right:12px;color:#9a9a96;font-size:13px}
 </style>
 <section id="produtos"><div class="wrap">
-  <div class="sh"><div><h2>Nossos implementos</h2><p>Equipamentos novos, fabricados sob pedido pela NOMA. Toque em um modelo para ver fotos, ficha técnica e pedir cotação.</p></div></div>
+  <div class="sh"><div><h2>Nossos implementos</h2><p>Equipamentos novos, fabricados sob pedido pela NOMA. Toque em um modelo para ver fotos, detalhes e pedir cotação.</p></div></div>
   <div class="chips" id="chips" role="toolbar" aria-label="Filtrar por categoria"></div>
   <div class="grid" id="grid"></div>
   <p style="color:var(--mute);font-size:13px;margin-top:18px">Imagens ilustrativas. A NOMA pode alterar especificações sem aviso prévio; medidas e pesos variam com opcionais (tolerância ± 3%).</p>
@@ -200,7 +200,7 @@ header nav a{text-decoration:none;opacity:.85}header nav a:hover{opacity:1;color
   </div>
   <div class="steps">
     <div><b>Escolha o modelo</b><span>Aqui na vitrine ou com nosso vendedor na sua região.</span></div>
-    <div><b>Receba a proposta</b><span>Com fotos, ficha técnica e condições de pagamento.</span></div>
+    <div><b>Receba a proposta</b><span>Com fotos, especificações e condições de pagamento.</span></div>
     <div><b>Pedido na fábrica</b><span>A NOMA fabrica sob pedido, com ou sem pneus.</span></div>
     <div><b>Retirada</b><span>Na fábrica em Sarandi/PR, com a nota refaturada pela Prime.</span></div>
   </div>
@@ -263,6 +263,7 @@ body.pd #home{display:none}body.pd #det{display:block}
 .why b::before{content:"✓ ";color:var(--redk)}
 .why span{color:var(--mute);font-size:15px}
 .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.cols.one{grid-template-columns:minmax(0,760px);justify-content:center}
 .cols h2{font-size:32px;margin-bottom:12px}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15.5px}
@@ -341,7 +342,7 @@ const APPS=[['g','Grãos',['rt7c','rt4c','bicac','b2p','rtgran','gran4']],['c','
 let cat=0,app=-1;
 function chips(){$('#chips').innerHTML=(app>=0?'<button type="button" data-a="x" aria-pressed="true">'+APPS[app][1]+' ✕</button>':'')+CATS.map((c,i)=>'<button type="button" data-c="'+i+'" aria-pressed="'+(app<0&&i===cat)+'">'+c+'</button>').join('');
   $('#cg').innerHTML=APPS.map((a,i)=>'<button type="button" data-a="'+i+'" aria-pressed="'+(i===app)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[a[0]]+'</svg>'+a[1]+'</button>').join('')}
-function grid(){$('#grid').innerHTML=P.filter(p=>app>=0?APPS[app][2].includes(p.id):(!cat||p.c===cat)).map(p=>'<a class="card" href="#p-'+p.id+'"><div class="ph">'+img(p,1)+'<span class="cat">'+CATS[p.c]+'</span></div><div class="cb"><h3>'+esc(p.n)+'</h3><p>'+esc(p.l)+'</p><div class="mini">'+p.s.slice(0,2).map(s=>'<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('')+'</div><span class="more">Ver ficha e cotar →</span></div></a>').join('')}
+function grid(){$('#grid').innerHTML=P.filter(p=>app>=0?APPS[app][2].includes(p.id):(!cat||p.c===cat)).map(p=>'<a class="card" href="#p-'+p.id+'"><div class="ph">'+img(p,1)+'<span class="cat">'+CATS[p.c]+'</span></div><div class="cb"><h3>'+esc(p.n)+'</h3><p>'+esc(p.l)+'</p><div class="mini">'+p.s.slice(0,2).map(s=>'<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('')+'</div><span class="more">Ver detalhes e cotar →</span></div></a>').join('')}
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a){app=-1}else{app=-1;cat=+b.dataset.c}chips();grid()});
 $('#cg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.a;app=app===i?-1:i;chips();grid();if(app>=0)$('#produtos').scrollIntoView({behavior:'smooth'})});
 $('#fcat').innerHTML=CATS.slice(1).map((c,i)=>'<li><button type="button" data-c="'+(i+1)+'">'+c+'</button></li>').join('');
@@ -355,10 +356,9 @@ function det(p){const n=p.f||1;
   (p.f>1?'<div class="gnav"><button type="button" id="gp" aria-label="Foto anterior">‹</button><div class="thumbs" id="th">'+Array.from({length:n},(_,i)=>'<button type="button" data-i="'+i+'" aria-label="Foto '+(i+1)+'"'+(i?'':' aria-current="true"')+'><img src="img/'+p.id+'-'+(i+1)+'.jpg" alt=""></button>').join('')+'</div><button type="button" id="gn" aria-label="Próxima foto">›</button></div>':'')+
   '</div><div class="di"><span class="cat2">'+CATS[p.c]+' · Linha Titanium</span><h1>'+esc(p.n)+'</h1><p class="sub">'+esc(p.l)+'</p>'+
   '<div class="big">'+p.s.map(s=>'<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('')+'</div>'+
-  '<button type="button" class="btn" id="goq">Quero cotação deste implemento</button><a class="btn alt" href="fichas/'+p.id+'.pdf" target="_blank" rel="noopener">Baixar ficha técnica (PDF)</a></div></div>'+
+  '<button type="button" class="btn" id="goq">Quero cotação deste implemento</button></div></div>'+
   '<div class="why">'+p.w.map(w=>'<div><b>'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div>').join('')+'</div>'+
-  '<div class="cols"><div><h2>Ficha técnica</h2><table><tbody>'+p.t.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</tbody></table>'+
-  '<p class="fin">'+(p.x?esc(p.x)+' ':'')+(p.s.some(s=>s[1].includes('*'))?'* Na configuração de referência do desenho oficial; varia conforme comprimento e opcionais. ':'')+'Configuração standard; medidas e pesos podem variar com opcionais (± 3%).</p></div>'+
+  '<div class="cols one">'+
   '<div id="cotar"><h2>Pedir cotação</h2><form id="fm"><div class="two"><label>Seu nome<input name="nm" autocomplete="name"></label><label>Empresa<input name="em" autocomplete="organization"></label></div>'+
   '<div class="two"><label>Cidade / UF<input name="ci" placeholder="Ex.: Balsas / MA"></label><label>Quantidade<input name="q" type="number" min="1" value="1" inputmode="numeric"></label></div>'+
   '<div class="two"><label>Pneus<select name="pn"><option>Com pneus (rodagem + estepe)</option><option>Sem pneus</option><option>Ainda não sei</option></select></label>'+
