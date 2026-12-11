@@ -11,7 +11,7 @@ html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.35 -apple-s
 button,input,select,textarea{font:inherit}
 .top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
 .logo{font-weight:800;letter-spacing:.5px;font-size:17px}.logo b{color:#ff4d5a}
-.top .sp{flex:1}.top .who{font-size:12px;opacity:.85}
+.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.top .logo{text-align:center}.top .tb{display:flex;gap:8px;justify-content:flex-end}.top .who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .sp{flex:1}.top .who{font-size:12px;opacity:.85}
 .top button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:5px 9px;font-size:12px}
 .logos{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}.logos img{height:30px;width:auto;display:block}
 .rel{display:flex;gap:8px;padding:10px 14px 0}.rel button{flex:1;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:9px;font-weight:700;font-size:13px}
@@ -139,7 +139,7 @@ function render(){
   var n={hoje:0,atr:0,ag:0,risco:0,ganho:0};
   base.forEach(function(c){var s=status(c);if(c.etapa==="Ganho")n.ganho++;if(s.ag&&n[s.ag]!==undefined)n[s.ag]++;if(s.risco)n.risco++});
   function chip(k,cls,txt){return '<div class="chip '+cls+(S.filtro===k?" on":"")+'" onclick="filtra(\''+k+'\')">'+txt+": "+n[k]+'</div>'}
-  var h='<div class="top"><div class="logo">PRIME <b>CRM</b></div><div class="sp"></div><div class="who">'+esc(cfg.nome)+'</div><button onclick="recarregar()">↻</button><button onclick="sair()">Sair</button></div><div class="logos"><img src="logo-prime.jpg" alt="Prime"><img src="logo-noma.jpg" alt="NOMA"></div>';
+  var h='<div class="top"><div class="who">'+esc(cfg.nome)+'</div><div class="logo">PRIME <b>CRM</b></div><div class="tb"><button onclick="recarregar()" aria-label="Atualizar">↻</button><button onclick="sair()">Sair</button></div></div><div class="logos"><img src="logo-prime.jpg" alt="Prime"><img src="logo-noma.jpg" alt="NOMA"></div>';
   if(cfg.admin)h+='<div class="rel"><button onclick="relatorio(\'completo\')">📄 PDF Prime</button><button onclick="relatorio(\'noma\')">📄 PDF NOMA</button></div>';
   h+='<div class="bar">'+chip("hoje","hoje","⏰ Vence hoje")+chip("atr","atr","⚠ Atrasada")+chip("ag","ag","📅 Agendada")+chip("risco","risco","🔥 Risco de perda")+chip("ganho","ganho","✅ Ganhos")+'</div>';
   h+='<div class="filters">'+(cfg.admin?'<select onchange="S.vend=this.value;render()"><option value="">Todos os vendedores</option>'+cfg.vendedores.map(function(v){return '<option'+(S.vend===v?" selected":"")+'>'+esc(v)+'</option>'}).join("")+'</select>':"")+
