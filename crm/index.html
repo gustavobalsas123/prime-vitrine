@@ -139,7 +139,7 @@ function render(){
   var n={hoje:0,atr:0,ag:0,risco:0,ganho:0};
   base.forEach(function(c){var s=status(c);if(c.etapa==="Ganho")n.ganho++;if(s.ag&&n[s.ag]!==undefined)n[s.ag]++;if(s.risco)n.risco++});
   function chip(k,cls,txt){return '<div class="chip '+cls+(S.filtro===k?" on":"")+'" onclick="filtra(\''+k+'\')">'+txt+": "+n[k]+'</div>'}
-  var h='<div class="top"><div class="who">'+esc(cfg.nome)+'</div><div class="logo">PRIME <b>CRM</b></div><div class="tb"><button onclick="recarregar()" aria-label="Atualizar">↻</button><button onclick="sair()">Sair</button></div></div><div class="logos"><img src="logo-prime.jpg" alt="Prime"><img src="logo-noma.jpg" alt="NOMA"></div>';
+  var h='<div class="top"><div class="who">'+esc(cfg.vendedor_padrao||cfg.nome)+'</div><div class="logo">PRIME <b>CRM</b></div><div class="tb"><button onclick="recarregar()" aria-label="Atualizar">↻</button><button onclick="sair()">Sair</button></div></div><div class="logos"><img src="logo-prime.jpg" alt="Prime"><img src="logo-noma.jpg" alt="NOMA"></div>';
   if(cfg.admin)h+='<div class="rel"><button onclick="relatorio(\'completo\')">📄 PDF Prime</button><button onclick="relatorio(\'noma\')">📄 PDF NOMA</button></div>';
   h+='<div class="bar">'+chip("hoje","hoje","⏰ Vence hoje")+chip("atr","atr","⚠ Atrasada")+chip("ag","ag","📅 Agendada")+chip("risco","risco","🔥 Risco de perda")+chip("ganho","ganho","✅ Ganhos")+'</div>';
   h+='<div class="filters">'+(cfg.admin?'<select onchange="S.vend=this.value;render()"><option value="">Todos os vendedores</option>'+cfg.vendedores.map(function(v){return '<option'+(S.vend===v?" selected":"")+'>'+esc(v)+'</option>'}).join("")+'</select>':"")+
