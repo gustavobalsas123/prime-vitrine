@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /crm/
+Disallow: /painel/
+Sitemap: https://primecarretas.com.br/sitemap.xml

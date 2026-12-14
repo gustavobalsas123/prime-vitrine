@@ -16,6 +16,8 @@
 <meta property="og:url" content="https://primecarretas.com.br/">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<script src="/js/rastreio.js"></script>
+<link rel="canonical" href="https://primecarretas.com.br/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -305,7 +307,7 @@ footer{background:#050506;color:#a3a3a0;font-size:14.5px;padding:40px 0 22px}
   <div class="fg">
     <div><div class="lg"><img src="img/logo-prime.svg" alt="Prime"><img src="img/logo-noma.png" alt="NOMA"></div><p style="margin:0;max-width:34ch">Distribuidor autorizado NOMA do Brasil para Maranhão, Tocantins e Pará.</p></div>
     <div><h4>Implementos</h4><ul id="fcat"></ul></div>
-    <div><h4>Navegue</h4><ul><li><a href="#produtos">Produtos</a></li><li><a href="#titanium">Linha Titanium</a></li><li><a href="#pagamento">Formas de pagamento</a></li><li><a href="#contato">Contato</a></li></ul></div>
+    <div><h4>Navegue</h4><ul><li><a href="#produtos">Produtos</a></li><li><a href="#titanium">Linha Titanium</a></li><li><a href="#pagamento">Formas de pagamento</a></li><li><a href="#contato">Contato</a></li><li><a href="/privacidade/">Privacidade</a></li></ul></div>
     <div><h4>Contato</h4><ul><li><a id="ftWa" href="#">WhatsApp (98) 98407-7812</a></li><li><a href="mailto:comercial@primecarretas.com.br">comercial@primecarretas.com.br</a></li><li>Av. dos Holandeses, nº 2, Qd. 35, Loja 201 · Calhau · São Luís – MA</li></ul></div>
   </div>
   <div class="legal"><span>Prime Patrimônios & Negócios Ltda · CNPJ 17.535.051/0001-10</span><span>Fabricante: NOMA do Brasil S/A · Fábrica em Sarandi – PR · Imagens ilustrativas</span></div>
@@ -313,8 +315,7 @@ footer{background:#050506;color:#a3a3a0;font-size:14.5px;padding:40px 0 22px}
 
 <script>
 {
-const WA='5598984077812';
-const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const wa=t=>PrimeTrack.wa(t);
 const CATS=['Todos','Basculantes','Graneleiros','Tanques','Carga especial','Contêiner e florestal'];
 const W6=['Vale mais na revenda','marca forte no mercado'],PR=['Pronto para rodar','opção com pneus de rodagem + estepe'],EC=['Não enferruja','pintura E-Coat por imersão'];
 const P=[
@@ -364,7 +365,7 @@ function det(p){const n=p.f||1;
   '<div class="two"><label>Pneus<select name="pn"><option>Com pneus (rodagem + estepe)</option><option>Sem pneus</option><option>Ainda não sei</option></select></label>'+
   '<label>Forma de pagamento<select name="pg"><option>Finame (BNDES)</option><option>BNB FNE</option><option>Consórcio</option><option>Financiamento bancário</option><option>À vista</option><option>Quero orientação</option></select></label></div>'+
   '<label>Observação<textarea name="ob" placeholder="O que você transporta, rota, cavalo que vai puxar..."></textarea></label>'+
-  '<a class="btn" id="send" href="#">Enviar pelo WhatsApp</a><p class="note">Abre o WhatsApp da Prime com sua mensagem pronta. Nada é enviado sem você confirmar lá.</p></form></div></div>';
+  '<a class="btn" id="send" href="#" data-lead="'+esc(p.n)+'">Enviar pelo WhatsApp</a><p class="note">Abre o WhatsApp da Prime com sua mensagem pronta. Nada é enviado sem você confirmar lá.</p></form></div></div>';
   $('#goq').onclick=()=>$('#cotar').scrollIntoView({behavior:'smooth'});
   const fm=$('#fm'),send=$('#send');
   const up=()=>{const v=Object.fromEntries(new FormData(fm));send.href=wa(msg(p,v))};
