@@ -77,7 +77,7 @@ function page(lp) {
   const ld = {
     '@context': 'https://schema.org', '@type': 'WebPage', name: lp.title, description: lp.desc,
     url: `https://primecarretas.com.br/${lp.slug}/`,
-    publisher: { '@type': 'Organization', name: 'Prime Patrimônios & Negócios', url: 'https://primecarretas.com.br/', telephone: '+55 98 98407-7812',
+    publisher: { '@type': 'Organization', name: 'Prime Patrimônios & Negócios', url: 'https://primecarretas.com.br/', telephone: '+55 98 98850-0273',
       address: { '@type': 'PostalAddress', streetAddress: 'Av. dos Holandeses, nº 2, Qd. 35, Loja 201, Calhau', addressLocality: 'São Luís', addressRegion: 'MA', addressCountry: 'BR' } },
     mainEntity: { '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) }
   };
