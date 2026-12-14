@@ -3,7 +3,7 @@
 window.PRIME_CFG = {
   WA: '5598988500273',          // número que recebe os contatos do site (Elisa)
   META_PIXEL: '',               // ex.: '123456789012345'  (Gerenciador de Eventos da Meta)
-  GA4: '',                      // ex.: 'G-XXXXXXXXXX'     (Google Analytics 4)
+  GA4: 'G-9EGV593F39',                    // ex.: 'G-XXXXXXXXXX'     (Google Analytics 4)
   GADS: '',                     // ex.: 'AW-123456789'     (Google Ads)
   GADS_LEAD: '',                // rótulo da conversão "Lead" do Google Ads, ex.: 'AbCdEfGh'
   GADS_WA: ''                   // rótulo da conversão "Clique no WhatsApp", ex.: 'IjKlMnOp'
