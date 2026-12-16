@@ -1,7 +1,7 @@
 /* Prime Carretas — rastreio de anúncios e origem dos contatos.
    PREENCHA AQUI quando as contas existirem (deixe '' para desligar):          */
 window.PRIME_CFG = {
-  WA: '5598988500273',          // número que recebe os contatos do site (Elisa)
+  WA: '559888500273',          // número que recebe os contatos do site (Elisa)
   META_PIXEL: '2477055016169568',             // ex.: '123456789012345'  (Gerenciador de Eventos da Meta)
   GA4: 'G-9EGV593F39',                    // ex.: 'G-XXXXXXXXXX'     (Google Analytics 4)
   GADS: 'AW-18634862453',                   // ex.: 'AW-123456789'     (Google Ads)
